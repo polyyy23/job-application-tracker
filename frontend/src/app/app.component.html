@@ -1,0 +1,90 @@
+<!-- LOGIN / REGISTER VIEW -->
+<div *ngIf="!token" class="auth-page">
+  <div class="auth-box">
+    <h2>{{ isRegisterMode ? 'Create Account' : 'Job Tracker Login' }}</h2>
+    <p class="auth-subtitle">
+      {{ isRegisterMode ? 'Start tracking your job applications' : 'Sign in to manage your job applications' }}
+    </p>
+
+    <div *ngIf="authMessage" class="msg success">{{ authMessage }}</div>
+    <div *ngIf="authError" class="msg error">{{ authError }}</div>
+
+    <div class="auth-form">
+      <input [(ngModel)]="usernameInput" placeholder="Username" />
+      <div class="password-wrap">
+        <input
+          [(ngModel)]="passwordInput"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Password"
+          (keyup.enter)="submitAuth()"
+        />
+        <button
+          type="button"
+          class="eye-btn"
+          (click)="showPassword = !showPassword"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+        >
+          <svg *ngIf="!showPassword" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg *ngIf="showPassword" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+      <button (click)="submitAuth()">
+        {{ isRegisterMode ? 'Register' : 'Login' }}
+      </button>
+    </div>
+
+    <p class="switch-link" (click)="toggleMode()">
+      {{ isRegisterMode ? 'Already have an account? Log in' : 'New user? Create an account' }}
+    </p>
+  </div>
+</div>
+
+<!-- USER DASHBOARD VIEW -->
+<div *ngIf="token" class="container">
+    <div class="header-bar">
+      <h2>{{ currentUser }}'s Job Applications</h2>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="form-row">
+      <input [(ngModel)]="company" placeholder="Company (e.g. UST, TCS)" />
+      <input [(ngModel)]="role" placeholder="Role (e.g. Python Developer)" />
+      <select [(ngModel)]="portal">
+        <option value="Naukri">Naukri</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Direct">Direct / Email</option>
+      </select>
+      <select [(ngModel)]="status">
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <button (click)="addJob()">Add Job</button>
+    </div>
+
+    <div *ngIf="jobs.length === 0" class="empty">No applications added yet for {{ currentUser }}.</div>
+
+    <div *ngFor="let job of jobs" class="card">
+      <div>
+        <strong>{{ job.company }}</strong> — {{ job.role }}
+        <span class="badge">{{ job.portal }}</span>
+      </div>
+      <div class="actions">
+        <select [ngModel]="job.status" (ngModelChange)="updateStatus(job, $event)">
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <button class="del" (click)="deleteJob(job.id)">Delete</button>
+      </div>
+    </div>
+  </div>
