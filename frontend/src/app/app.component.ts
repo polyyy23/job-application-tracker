@@ -110,6 +110,10 @@ export class AppComponent implements OnInit {
     });
   }
 
+  countByStatus(status: string): number {
+    return this.jobs.filter((j) => j.status === status).length;
+  }
+
   addJob() {
     if (!this.company.trim() || !this.role.trim()) return;
     this.http.post<Job>(`${this.baseUrl}/jobs`, {

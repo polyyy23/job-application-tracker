@@ -1,6 +1,59 @@
 /* You can add global styles to this file, and also import other style files */
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b1120; }
 input, select, button { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
 button { background: #2563eb; color: white; border: none; cursor: pointer; }
 button:hover { background: #1d4ed8; }
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #080d1994, #0f172ab8), url('/login-bg.jpg') center / cover no-repeat fixed;
+}
+.dashboard-page {
+  min-height: 100vh;
+  padding: 36px 16px;
+  color: #f8fafc;
+  background: radial-gradient(circle at top right, #0284c729, transparent 45%), linear-gradient(160deg, #0b1120, #0f172a);
+}
+.dashboard-page input, .dashboard-page select {
+  background: #0f172ad9;
+  color: #f8fafc;
+  border: 1px solid #94a3b840;
+  padding: 10px 12px;
+  border-radius: 8px;
+  outline: none;
+}
+.dashboard-page input::placeholder { color: #94a3b8; }
+.dashboard-page input:focus, .dashboard-page select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px #38bdf833; }
+.dashboard-page .container { max-width: 860px; margin: 0 auto; }
+.dashboard-page .header-bar, .dashboard-page .card { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dashboard-page .header-bar { margin-bottom: 22px; }
+.dashboard-page .header-bar h2 { margin: 0; font-size: 26px; }
+.dashboard-page .dash-sub { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+.dashboard-page .logout-btn { background: #334155; padding: 9px 16px; border-radius: 8px; }
+.dashboard-page .logout-btn:hover { background: #475569; }
+.dashboard-page .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.dashboard-page .stat-pill { background: #1e293bb3; border: 1px solid #94a3b829; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+.dashboard-page .stat-pill span { font-size: 12px; color: #94a3b8; }
+.dashboard-page .stat-pill strong { font-size: 22px; }
+.dashboard-page .s-applied strong { color: #38bdf8; }
+.dashboard-page .s-interview strong { color: #fbbf24; }
+.dashboard-page .s-offer strong { color: #4ade80; }
+.dashboard-page .panel { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; margin-bottom: 22px; background: #1e293bb3; border: 1px solid #94a3b82e; border-radius: 14px; }
+.dashboard-page .panel input { flex: 1 1 170px; }
+.dashboard-page .add-btn { padding: 10px 16px; border-radius: 8px; font-weight: 600; background: linear-gradient(135deg, #2563eb, #0284c7); }
+.dashboard-page .add-btn:hover { filter: brightness(1.1); }
+.dashboard-page .card { flex-wrap: wrap; background: #1e293ba6; border: 1px solid #94a3b82e; border-left: 4px solid #38bdf8; padding: 14px 18px; border-radius: 12px; margin-bottom: 12px; }
+.dashboard-page .st-interview { border-left-color: #fbbf24; }
+.dashboard-page .st-offer { border-left-color: #4ade80; }
+.dashboard-page .st-rejected { border-left-color: #f87171; }
+.dashboard-page .job-info, .dashboard-page .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dashboard-page .sep { color: #64748b; margin: 0 6px; }
+.dashboard-page .badge { background: #334155; color: #cbd5e1; padding: 3px 10px; border-radius: 99px; font-size: 12px; }
+.dashboard-page .del { background: #dc2626cc; padding: 9px 13px; border-radius: 8px; }
+.dashboard-page .del:hover { background: #dc2626; }
+.dashboard-page .empty { text-align: center; color: #94a3b8; padding: 40px 20px; background: #1e293b66; border: 1px dashed #94a3b840; border-radius: 14px; }
+@media (max-width: 640px) { .dashboard-page .stats-row { grid-template-columns: repeat(2, 1fr); } }

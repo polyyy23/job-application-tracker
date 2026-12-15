@@ -47,15 +47,26 @@
 </div>
 
 <!-- USER DASHBOARD VIEW -->
-<div *ngIf="token" class="container">
-    <div class="header-bar">
-      <h2>{{ currentUser }}'s Job Applications</h2>
+<div *ngIf="token" class="dashboard-page">
+  <div class="container">
+    <header class="header-bar">
+      <div>
+        <h2>{{ currentUser }}'s Job Applications</h2>
+        <p class="dash-sub">Track applications, interviews, and offers in one place</p>
+      </div>
       <button class="logout-btn" (click)="logout()">Logout</button>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-pill"><span>Total</span><strong>{{ jobs.length }}</strong></div>
+      <div class="stat-pill s-applied"><span>Applied</span><strong>{{ countByStatus('Applied') }}</strong></div>
+      <div class="stat-pill s-interview"><span>Interview</span><strong>{{ countByStatus('Interview') }}</strong></div>
+      <div class="stat-pill s-offer"><span>Offer</span><strong>{{ countByStatus('Offer') }}</strong></div>
     </div>
 
-    <div class="form-row">
-      <input [(ngModel)]="company" placeholder="Company (e.g. UST, TCS)" />
-      <input [(ngModel)]="role" placeholder="Role (e.g. Python Developer)" />
+    <div class="panel form-row">
+      <input [(ngModel)]="company" placeholder="Company (e.g. Acme, TCS)" />
+      <input [(ngModel)]="role" placeholder="Role (e.g. Analyst, Developer)" (keyup.enter)="addJob()" />
       <select [(ngModel)]="portal">
         <option value="Naukri">Naukri</option>
         <option value="LinkedIn">LinkedIn</option>
@@ -67,18 +78,24 @@
         <option value="Offer">Offer</option>
         <option value="Rejected">Rejected</option>
       </select>
-      <button (click)="addJob()">Add Job</button>
+      <button class="add-btn" (click)="addJob()">+ Add Job</button>
     </div>
 
-    <div *ngIf="jobs.length === 0" class="empty">No applications added yet for {{ currentUser }}.</div>
+    <div *ngIf="jobs.length === 0" class="empty">
+      No applications added yet for {{ currentUser }}. Add your first application above!
+    </div>
 
-    <div *ngFor="let job of jobs" class="card">
-      <div>
-        <strong>{{ job.company }}</strong> — {{ job.role }}
+    <div *ngFor="let job of jobs" class="card" [ngClass]="'st-' + job.status.toLowerCase()">
+      <div class="job-info">
+        <div class="job-title">
+          <strong>{{ job.company }}</strong>
+          <span class="sep">—</span>
+          <span>{{ job.role }}</span>
+        </div>
         <span class="badge">{{ job.portal }}</span>
       </div>
       <div class="actions">
-        <select [ngModel]="job.status" (ngModelChange)="updateStatus(job, $event)">
+        <select class="status-select" [ngModel]="job.status" (ngModelChange)="updateStatus(job, $event)">
           <option value="Applied">Applied</option>
           <option value="Interview">Interview</option>
           <option value="Offer">Offer</option>
@@ -88,3 +105,4 @@
       </div>
     </div>
   </div>
+</div>
